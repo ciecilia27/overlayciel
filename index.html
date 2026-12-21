@@ -2,388 +2,108 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Overlay — soap bubbles</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<title>Bingkai Saweria Rose Gold</title>
+<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#ff6fa8;--pink2:#ff9cc2;--soft:#ffd6e8;--pale:#fff3f7;--rg1:#f0c8b0;--rg2:#d9a5a0;--rg3:#b76e79;--text:#7a3b4e}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;background:transparent;overflow:hidden;font-family:'Quicksand',sans-serif}
-.stage{position:fixed;inset:0;pointer-events:none}
-
-/* ===== dasar gelembung sabun ===== */
-.bub{position:absolute;border-radius:50%;isolation:isolate;
-  background:
-    radial-gradient(circle at 28% 22%,#fff 0 4%,rgba(255,255,255,0) 5%),
-    radial-gradient(circle at 72% 80%,rgba(255,255,255,.9) 0 2.5%,rgba(255,255,255,0) 3.5%),
-    linear-gradient(145deg,rgba(255,255,255,.93),rgba(255,226,239,.9));
-  border:.35vh solid #fff;
-  box-shadow:inset 0 0 1.8vh rgba(255,111,168,.45),inset -.8vh -.8vh 1.6vh rgba(240,200,176,.45),0 1vh 2.4vh rgba(183,110,121,.28),0 0 2vh rgba(255,156,194,.35)}
-.bub::after{content:"";position:absolute;inset:6%;border-radius:50%;border:.2vh solid transparent;
-  border-top-color:rgba(255,111,168,.45);border-left-color:rgba(240,200,176,.55);transform:rotate(-20deg);pointer-events:none}
-/* lapisan warna pelangi tipis khas sabun (hanya di pinggir) */
-.bub::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;
-  background:conic-gradient(from 0deg,rgba(255,111,168,0),rgba(150,215,255,.38),rgba(255,240,160,.32),rgba(255,111,168,.38),rgba(200,170,255,.34),rgba(255,111,168,0));
-  -webkit-mask:radial-gradient(circle,transparent 58%,#000 86%);mask:radial-gradient(circle,transparent 58%,#000 86%);
-  animation:film 11s linear infinite}
-@keyframes film{to{transform:rotate(360deg)}}
-.night-on .bub{box-shadow:inset 0 0 1.8vh rgba(255,111,168,.45),0 0 3vh rgba(255,156,194,.8)}
-
-/* ===== gelembung nama ===== */
-.name-bub{top:1.8vh;left:50%;width:24vh;height:11.5vh;margin-left:-12vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:bobA 7s ease-in-out infinite}
-.name{font-family:'Dancing Script',cursive;font-weight:700;font-size:3vh;line-height:1.1;color:var(--rg3);
-  background:linear-gradient(90deg,var(--rg3),var(--pink) 55%,var(--rg3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.tagline{font-size:.95vh;font-weight:700;color:var(--text);margin-top:.2vh;max-width:20vh}
-.live{margin-top:.4vh;font-size:1vh;font-weight:700;color:var(--rg3);display:flex;align-items:center;gap:.5vh}
-.live b{width:.9vh;height:.9vh;border-radius:50%;background:var(--pink);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{transform:scale(1.5);opacity:.5}}
-
-/* ===== gelembung info (WAJIB TERLIHAT) ===== */
-.info{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2vh;width:12vh;height:9.5vh;padding:1vh;
-  font-weight:700;font-size:1.4vh;line-height:1.15;text-align:center;color:var(--text);border-radius:50%;text-shadow:0 .1vh 0 #fff}
-.info span.e{font-size:1.9vh;line-height:1}
-.info.a{top:3.5vh;left:1.2vh;animation:bobA 6s ease-in-out infinite}
-.info.b{top:3.5vh;right:1.2vh;animation:bobB 7s ease-in-out infinite}
-@keyframes bobA{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-1vh) rotate(1deg)}}
-@keyframes bobB{0%,100%{transform:translateY(-.6vh) rotate(1deg)}50%{transform:translateY(.8vh) rotate(-1deg)}}
-
-/* ===== gelembung kecil dekorasi ===== */
-.mini{position:absolute;top:100vh;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 12%,rgba(255,214,232,.35) 40%,rgba(255,156,194,.25));
-  border:.2vh solid rgba(255,255,255,.9);opacity:0;animation:rise var(--dur) linear infinite var(--delay)}
-@keyframes rise{0%{opacity:0;transform:translate(0,0)}10%{opacity:.85}50%{transform:translate(var(--dx),-55vh)}90%{opacity:.8}100%{opacity:0;transform:translate(0,-112vh)}}
-
-/* ===== gelembung pesan naik ===== */
-.msg{width:11vh;height:11vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.4vh;font-weight:700;font-size:1.15vh;color:var(--text);line-height:1.25}
-
-/* ===== gelembung besar di tengah (ajakan & milestone) ===== */
-.alert{width:14vh;height:14vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.4vh;z-index:5;
-  font-weight:700;font-size:1.1vh;color:var(--text);line-height:1.25}
-.alert small{font-size:.85vh;color:var(--rg3);margin-bottom:.3vh}
-.alert em{font-style:normal;color:var(--pink);font-size:1.4vh;display:block;max-width:100%}
-.alert.gold{background:
-    radial-gradient(circle at 28% 22%,#fff 0 4%,rgba(255,255,255,0) 5%),
-    linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,214,200,.92))}
-.spark{position:absolute;left:0;top:0;color:#fff;text-shadow:0 0 1vh var(--pink);font-size:2.2vh}
-.drop{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,156,194,.55));border:.15vh solid #fff}
-.heart{position:absolute;left:0;top:0;font-size:2vh;filter:drop-shadow(0 .2vh .4vh rgba(183,110,121,.35));opacity:0}
-
-/* ===== target waktu live & tap tap ===== */
-.goal,.tap{bottom:3vh;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--text);font-weight:700}
-.goal{left:1.2vh;width:27vh;height:9vh;border-radius:50%/50%;animation:bobA 8s ease-in-out infinite}
-.goal .quote{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 3.4vh;opacity:0}
-.goal .qt{font-size:1.3vh;line-height:1.25;text-shadow:0 .1vh 0 #fff}
-.goal small{margin-top:.3vh;font-size:.9vh;color:var(--rg3)}
-.tap{right:1.2vh;width:15.5vh;height:6vh;border-radius:50%/50%;font-size:1.5vh;gap:.6vh}
-.tap .hand{display:inline-block;font-size:1.9vh;animation:tapping 1.2s ease-in-out infinite;transform-origin:50% 90%}
-.tap .love{display:inline-block;animation:pulse 1.2s infinite}
-@keyframes tapping{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-.9vh) rotate(-8deg)}55%{transform:translateY(.2vh) scale(.92)}}
-
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+  #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+  svg{display:block;overflow:visible;font-family:'Sniglet','Comic Sans MS',cursive}
+  .kedip{animation:kedip 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .goyang{animation:goyang 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .naik{animation:naik 7s linear infinite;opacity:0}
+  @keyframes kedip{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+  @keyframes goyang{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  @keyframes naik{0%{transform:translateY(0);opacity:0}15%,75%{opacity:.9}100%{transform:translateY(-320px);opacity:0}}
 </style>
 </head>
 <body>
-<div class="stage" id="stage">
-  <div class="bub name-bub">
-    <div class="name" id="name"></div>
-    <div class="tagline" id="tagline"></div>
-    <div class="live"><b></b>LIVE <span id="timer">00:00:00</span> · <span id="handle"></span></div>
-  </div>
-
-  <div class="bub info a"><span class="e">💗</span><span id="info1"></span></div>
-  <div class="bub info b"><span class="e">🎮</span><span id="info2"></span></div>
-
-  <div class="bub goal"><div class="quote" id="quote"><span class="qt" id="qText"></span><small id="qRef"></small></div></div>
-  <div class="bub tap" id="tapBub"><span class="hand">👆</span><span>tap tap</span><span class="love">💗</span></div>
-</div>
+<div id="stage"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7d9d0"/><stop offset=".3" stop-color="#b76e79"/>
+      <stop offset=".55" stop-color="#ffe6df"/><stop offset=".8" stop-color="#c98a86"/>
+      <stop offset="1" stop-color="#f3c6bd"/>
+    </linearGradient>
+    <path id="hati" d="M0 12C-22-4-16-22-6-20Q0-18 0-12Q0-18 6-20C16-22 22-4 0 12Z"/>
+    <path id="bintang" d="M0-18Q3-3 18 0Q3 3 0 18Q-3 3-18 0Q-3-3 0-18Z"/>
+    <g id="pita">
+      <path d="M-6 0C-50-40-66-6-52 10C-40 24-18 10-6 0ZM6 0C50-40 66-6 52 10C40 24 18 10 6 0Z" fill="#f4b6c2" stroke="url(#rg)" stroke-width="5"/>
+      <path d="M-6 6L-28 48L-14 42L-6 54L2 8M6 6L28 48L14 42L6 54L-2 8" fill="#f4b6c2" stroke="url(#rg)" stroke-width="4"/>
+      <circle r="13" fill="url(#rg)"/>
+    </g>
+  </defs>
+</svg></div>
 
 <script>
-/* =========================================================
-   PENGATURAN — ubah di sini saja (tidak perlu TikFinity)
-   Bisa juga lewat link: ?name=Nama&handle=@akun&goal=90&sound=1
-   ========================================================= */
-const CONFIG = {
-  displayName:  "Celia.Ciel",
-  tagline:      "Streamer ramah dan tidak sombong 🎀",
-  socialHandle: "@celia456_",
-  info1: "Support on bio",     // gelembung kiri
-  info2: "Open mabar",         // gelembung kanan
-  messages: ["makasih udah mampir 💗","jangan lupa like & follow yaa 🎀","sampai jumpa di live selanjutnya 🌸"],
-  messageEverySeconds: 20,
+// ===== UBAH DI SINI kalau posisi kotak Saweria belum pas =====
+const KOTAK = { x: 21, y: 1367, w: 792, h: 332 };
+const TULISAN = "makasih orang baik";
+// =============================================================
 
-  /* kata-kata positif di gelembung kiri bawah, berganti sendiri */
-  quoteEverySeconds: 14,
-  quotes: [
-    { t: "Tuhan itu gembalaku, aku tidak akan kekurangan 🌷", r: "Mazmur 23:1" },
-    { t: "Tuhan dekat pada orang yang patah hati 🤍",          r: "Mazmur 34:19" },
-    { t: "Damai Tuhan menjaga hati dan pikiranmu 🕊️",         r: "Filipi 4:7" },
-    { t: "Segala sesuatu indah pada waktunya 🌅",              r: "Pengkhotbah 3:11" },
-    { t: "Kamu berharga dan dikasihi 🌹",                      r: "Yesaya 43:4" },
-    { t: "Kasih tidak pernah berkesudahan 💝",                 r: "1 Korintus 13:8" }
-  ],
+const s = document.getElementById('s');
+const {x,y,w,h} = KOTAK;
+let out = '';
+const taruh = (id,cx,cy,sk,warna,kelas='',delay=0) =>
+  out += `<g transform="translate(${cx} ${cy}) scale(${sk})"><use href="#${id}" fill="${warna}" class="${kelas}" style="animation-delay:${delay}s"/></g>`;
 
-  /* live baru dikenali otomatis; gelembung "udah live X" muncul tiap kelipatan ini (0 = matikan) */
-  newSessionGapMinutes: 20,    // overlay mati/tertutup lebih dari ini = live baru, hitungan mulai dari nol otomatis
-  milestoneEveryMinutes: 30,
+// bingkai (bagian tengah bolong, jadi daftar Saweria tetap kelihatan)
+out += `<rect x="${x-9}" y="${y-9}" width="${w+18}" height="${h+18}" rx="30" fill="none" stroke="url(#rg)" stroke-width="18"/>
+<rect x="${x-9}" y="${y-9}" width="${w+18}" height="${h+18}" rx="30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 22"/>
+<rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="14" fill="none" stroke="#f4b6c2" stroke-width="3" stroke-dasharray="10 9"/>`;
 
-  /* ajakan bergilir di tengah layar */
-  ctaEverySeconds: 90,
-  ctas: [
-    { small: "tap tap ✦",  main: "tap tap yaa",   line: "biar makin rame 💗", rain: true },
-    { small: "yuk ✦",      main: "follow dulu",   line: "biar ga ketinggalan 🎀" },
-    { small: "share ✦",    main: "ajak bestie",   line: "share live ini 🌸" },
-    { small: "ngobrol ✦",  main: "tulis komen",   line: "aku baca lho ✨" }
-  ],
+// pita dan hati di sudut
+out += `<g transform="translate(${x+34} ${y-6}) rotate(-22)"><use href="#pita" class="goyang"/></g>`;
+out += `<g transform="translate(${x+w-34} ${y-6}) rotate(22)"><use href="#pita" class="goyang" style="animation-delay:-1.7s"/></g>`;
+taruh('hati', x+4, y+h, 1.9, '#f4a6b8', 'kedip');
+taruh('hati', x+40, y+h+18, 1.1, 'url(#rg)', 'kedip', -1);
 
-  tapRainEverySeconds: 30,     // hujan hati dari tombol tap tap
-  sound: false                 // suara "pop" lembut (true kalau mau)
+// beruang mengintip di kanan bingkai
+const bx = x+w+115, by = y+210;
+out += `<g transform="translate(${bx} ${by})"><g class="goyang">
+  <g fill="#f6d3c8" stroke="url(#rg)" stroke-width="8">
+    <circle cx="-62" cy="-62" r="32"/><circle cx="62" cy="-62" r="32"/><circle r="88"/>
+  </g>
+  <ellipse cy="28" rx="38" ry="28" fill="#fff4f1"/>
+  <g fill="#6d3f48"><circle cx="-30" cy="-8" r="9"/><circle cx="30" cy="-8" r="9"/><ellipse cy="17" rx="11" ry="8"/></g>
+  <path d="M-14 33Q-7 43 0 30Q7 43 14 33" fill="none" stroke="#6d3f48" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#f39bb0" opacity=".7"><ellipse cx="-55" cy="18" rx="16" ry="10"/><ellipse cx="55" cy="18" rx="16" ry="10"/></g>
+  <g transform="translate(48 -72) rotate(18) scale(.65)"><use href="#pita"/></g>
+</g></g>`;
+
+// awan lembut di bagian paling bawah
+const awan = (atas,warna,geser) => {
+  let c = `<g fill="${warna}"><rect x="0" y="${atas}" width="1080" height="${1920-atas}"/>`;
+  for(let i=0;i<=10;i++) c += `<circle cx="${i*112+geser}" cy="${atas}" r="${i%2?62:78}"/>`;
+  out += c + '</g>';
 };
+awan(1855,'rgba(201,138,134,.65)',0);
+awan(1885,'rgba(244,182,194,.9)',56);
+awan(1915,'#ffe6ee',10);
 
-/* override lewat URL (opsional) */
-(function(){
-  const p = new URLSearchParams(location.search);
-  if (p.get('name'))    CONFIG.displayName  = p.get('name');
-  if (p.get('handle'))  CONFIG.socialHandle = p.get('handle');
-  if (p.get('tagline')) CONFIG.tagline      = p.get('tagline');
-  if (p.get('sound') === '1') CONFIG.sound = true;
-  if (p.get('reset') === '1') { try{ localStorage.removeItem('ov_start'); localStorage.removeItem('ov_last'); localStorage.removeItem('ov_goalDone'); }catch(e){} }
-})();
+// tulisan pita
+out += `<g transform="translate(420 1775)">
+  <rect x="-270" y="-42" width="540" height="84" rx="42" fill="#fff0f4" stroke="url(#rg)" stroke-width="8"/>
+  <text y="13" text-anchor="middle" font-size="42" fill="#9d5661">${TULISAN}</text>
+</g>`;
+taruh('hati', 150, 1775, 1.6, '#f4a6b8', 'kedip');
+taruh('hati', 690, 1775, 1.6, '#f4a6b8', 'kedip', -1.2);
 
-/* =========================================================
-   UTIL
-   ========================================================= */
-const $ = id => document.getElementById(id);
-const stage = $('stage');
-const wait = ms => new Promise(r => setTimeout(r, ms));
-const vh = () => innerHeight / 100;
-const pad = n => String(n).padStart(2, '0');
-const T = (x, y, s = 1) => `translate(${x}px,${y}px) scale(${s})`;
-const store = {
-  get(k, d){ try{ const v = localStorage.getItem('ov_' + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem('ov_' + k, JSON.stringify(v)); }catch(e){} }
-};
+// kilau bintang
+[[870,1390,1.3],[1020,1450,.9],[945,1330,.7],[850,1700,.8],[1010,1700,1.4],[90,1735,1],[760,1760,1.1],[60,1830,.7],[990,1810,.9]]
+  .forEach(([a,b,c],i)=>taruh('bintang',a,b,c,i%2?'#ffe6df':'#f3c6bd','kedip',-i*.4));
 
-$('name').textContent    = CONFIG.displayName;
-$('tagline').textContent = CONFIG.tagline;
-$('handle').textContent  = CONFIG.socialHandle;
-$('info1').textContent   = CONFIG.info1;
-$('info2').textContent   = CONFIG.info2;
+// hati kecil melayang di sisi kanan
+for(let i=0;i<7;i++)
+  taruh('hati', 870+(i*67)%180, 1780, .7+(i%3)*.3, ['#f4a6b8','#f7d9d0','#c98a86'][i%3], 'naik', -i);
 
-/* waktu mulai live: tersimpan, jadi refresh overlay tidak mengulang dari nol.
-   Otomatis mulai baru kalau sudah lewat 12 jam. Paksa ulang: tambahkan ?reset=1 atau tekan R */
-let start = store.get('start', 0);
-const lastSeen = store.get('last', 0);
-if (!start || !lastSeen || Date.now() - lastSeen > CONFIG.newSessionGapMinutes * 60000 || Date.now() - start > 24 * 3600 * 1000) {
-  start = Date.now(); store.set('start', start); store.set('goalDone', false);
+s.insertAdjacentHTML('beforeend', out);
+
+// otomatis menyesuaikan ukuran source
+function pas(){
+  const k = Math.min(innerWidth/1080, innerHeight/1920);
+  document.getElementById('stage').style.transform = `scale(${k})`;
 }
-store.set('last', Date.now());
-setInterval(() => store.set('last', Date.now()), 5000);
-
-/* gelembung kecil dekorasi di tepi kiri & kanan */
-for (let i = 0; i < 14; i++) {
-  const m = document.createElement('span'), z = 1.4 + Math.random() * 2.6;
-  m.className = 'mini';
-  m.style.cssText = `width:${z}vh;height:${z}vh;left:${i%2 ? 2+Math.random()*9 : 89+Math.random()*8}vw;--dur:${14+Math.random()*10}s;--delay:-${Math.random()*20}s;--dx:${Math.random()*6-3}vw`;
-  stage.appendChild(m);
-}
-
-/* suara pop (opsional) */
-let actx = null;
-function popSound(){
-  if (!CONFIG.sound) return;
-  try{
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    if (actx.state === 'suspended') actx.resume();
-    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
-    o.type = 'sine';
-    o.frequency.setValueAtTime(700 + Math.random()*250, t);
-    o.frequency.exponentialRampToValueAtTime(180, t + .12);
-    g.gain.setValueAtTime(.12, t);
-    g.gain.exponentialRampToValueAtTime(.001, t + .14);
-    o.connect(g).connect(actx.destination);
-    o.start(t); o.stop(t + .15);
-  }catch(e){}
-}
-
-/* efek pecah: kilau + tetesan kecil */
-function burst(cx, cy, n = 10){
-  popSound();
-  for (let i = 0; i < n; i++) {
-    const s = document.createElement('span');
-    s.className = 'spark'; s.textContent = i % 2 ? '✦' : '✧';
-    stage.appendChild(s);
-    const a = (i/n) * Math.PI * 2, d = (6 + Math.random()*6) * vh();
-    s.animate([{transform:`translate(${cx}px,${cy}px) scale(.4)`,opacity:1},
-               {transform:`translate(${cx+Math.cos(a)*d}px,${cy+Math.sin(a)*d}px) scale(1.2)`,opacity:0}],
-              {duration:800, easing:'ease-out', fill:'forwards'});
-    setTimeout(() => s.remove(), 850);
-  }
-  for (let i = 0; i < Math.ceil(n/2); i++) {
-    const d = document.createElement('span'), z = (.7 + Math.random()*1.1) * vh();
-    d.className = 'drop'; d.style.width = d.style.height = z + 'px';
-    stage.appendChild(d);
-    const a = Math.random() * Math.PI * 2, r = (4 + Math.random()*8) * vh();
-    d.animate([{transform:`translate(${cx}px,${cy}px)`,opacity:.95},
-               {transform:`translate(${cx+Math.cos(a)*r}px,${cy+Math.sin(a)*r+3*vh()}px)`,opacity:0}],
-              {duration:900, easing:'ease-out', fill:'forwards'});
-    setTimeout(() => d.remove(), 950);
-  }
-}
-async function popAndRemove(el, cx, cy){
-  await el.animate([{opacity:1,transform:el.style.transform+' scale(1)'},{opacity:0,transform:el.style.transform+' scale(1.3)'}],
-                   {duration:260, fill:'forwards'}).finished;
-  burst(cx, cy); el.remove();
-}
-
-/* =========================================================
-   PESAN OTOMATIS NAIK SEBAGAI GELEMBUNG
-   ========================================================= */
-let mi = 0;
-async function sendMessage(){
-  const b = document.createElement('div'), V = vh(), size = 11 * V;
-  b.className = 'bub msg'; b.textContent = CONFIG.messages[mi++ % CONFIG.messages.length];
-  /* lewat di pinggir kiri atau kanan supaya tengah layar game tetap lega */
-  const left = Math.random() < .5, dir = left ? 1 : -1;
-  const x = left ? 1.2*V : innerWidth - size - 1.2*V, y0 = 66*V, y1 = 44*V;
-  b.style.left = '0px'; b.style.top = '0px'; b.style.transform = T(x, y0);
-  stage.appendChild(b);
-  await b.animate([{opacity:0,transform:T(x,y0)},{opacity:1,transform:T(x+dir*1.5*V,y0-4*V),offset:.12},
-                   {transform:T(x+dir*.2*V,(y0+y1)/2),offset:.55},{opacity:1,transform:T(x+dir*1.2*V,y1+2*V),offset:.9},{opacity:1,transform:T(x,y1)}],
-                  {duration:8000, easing:'linear', fill:'forwards'}).finished;
-  b.style.transform = T(x, y1);
-  await popAndRemove(b, x + size/2, y1 + size/2);
-}
-if (CONFIG.messages.length) {
-  setTimeout(sendMessage, 3000);
-  setInterval(sendMessage, CONFIG.messageEverySeconds * 1000 + 9000);
-}
-
-/* =========================================================
-   HUJAN HATI dari tombol "tap tap" (pengganti tap tap asli)
-   ========================================================= */
-const HEARTS = ['💗','💖','💕','🎀','🌸','✨'];
-function heartRain(n = 10){
-  const r = $('tapBub').getBoundingClientRect(), V = vh();
-  const cx = r.left + r.width/2 - 1.4*V, cy = r.top;
-  for (let i = 0; i < n; i++) {
-    const h = document.createElement('span');
-    h.className = 'heart'; h.textContent = HEARTS[Math.floor(Math.random() * HEARTS.length)];
-    h.style.fontSize = (1.5 + Math.random() * 1.1) + 'vh';
-    stage.appendChild(h);
-    const sw = () => (Math.random() * 6 - 3) * V, rise = (14 + Math.random() * 14) * V, dur = 3200 + Math.random() * 1400;
-    const a = h.animate([
-      {transform:T(cx + sw()*.3, cy, .5), opacity:0},
-      {transform:T(cx + sw(), cy - rise*.25, 1), opacity:1, offset:.15},
-      {transform:T(cx + sw(), cy - rise*.6, 1)},
-      {transform:T(cx + sw(), cy - rise, 1.15), opacity:0}
-    ], {duration:dur, delay:i * 140, easing:'ease-out', fill:'forwards'});
-    a.onfinish = () => h.remove();
-  }
-}
-setTimeout(() => heartRain(5), 6000);
-setInterval(() => heartRain(5 + Math.floor(Math.random() * 3)), CONFIG.tapRainEverySeconds * 1000);
-
-/* =========================================================
-   GELEMBUNG BESAR DI TENGAH (ajakan bergilir & milestone) — antre satu per satu
-   ========================================================= */
-const queue = []; let busy = false;
-function showAlert(a){ queue.push(a); if (!busy) next(); }
-window.showAlert = showAlert;
-
-async function next(){
-  if (!queue.length) { busy = false; return; }
-  busy = true;
-  const a = queue.shift(), V = vh(), size = 14 * V;
-  const b = document.createElement('div');
-  b.className = 'bub alert' + (a.gold ? ' gold' : '');
-  const small = document.createElement('small'), em = document.createElement('em');
-  small.textContent = a.small; em.textContent = a.main;
-  b.append(small, em, document.createTextNode(a.line));
-
-  /* kecil dan di pinggir kanan atas (di bawah gelembung "Open mabar"), tidak menutupi tengah layar */
-  const x = innerWidth - size - 1.2*V, y = 16*V;
-  b.style.left = '0px'; b.style.top = '0px'; b.style.transform = T(x, y + 5*V, .5);
-  stage.appendChild(b);
-  await b.animate([{transform:T(x,y+5*V,.5),opacity:0},{transform:T(x,y-.8*V,1.05),opacity:1,offset:.7},{transform:T(x,y,1),opacity:1}],
-                  {duration:800, easing:'ease-out', fill:'forwards'}).finished;
-  if (a.rain) heartRain(6);
-  await b.animate([{transform:T(x,y)},{transform:T(x,y-1*V,1.03)},{transform:T(x,y)}],
-                  {duration:2600, easing:'ease-in-out', fill:'forwards'}).finished;
-  b.style.transform = T(x, y);
-  await popAndRemove(b, x + size/2, y + size/2);
-  burst(x + size/2, y + size/2, 6);
-  await wait(400);
-  next();
-}
-
-/* ajakan bergilir */
-let ci = 0;
-function nextCta(){ showAlert({ ...CONFIG.ctas[ci++ % CONFIG.ctas.length] }); }
-if (CONFIG.ctas.length) {
-  setTimeout(nextCta, 20000);
-  setInterval(nextCta, CONFIG.ctaEverySeconds * 1000);
-}
-
-/* =========================================================
-   TARGET WAKTU LIVE + MILESTONE (jalan sendiri, tanpa data luar)
-   ========================================================= */
-const fmtHM = ms => {
-  const m = Math.floor(ms / 60000), h = Math.floor(m / 60), r = m % 60;
-  if (h === 0) return `${r} mnt`;
-  return r ? `${h} jam ${r} mnt` : `${h} jam`;
-};
-let lastMile = CONFIG.milestoneEveryMinutes ? Math.floor((Date.now() - start) / (CONFIG.milestoneEveryMinutes * 60000)) : 0;
-
-function milestoneText(min){
-  if (min < 60) return `${min} menit`;
-  const h = Math.floor(min / 60), m = min % 60;
-  return m ? `${h} jam ${m} menit` : `${h} jam`;
-}
-
-function tick(){
-  const el = Date.now() - start;
-  const s = Math.floor(el / 1000);
-  $('timer').textContent = `${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`;
-
-  const stepMs = Math.max(1, CONFIG.milestoneEveryMinutes || 30) * 60000;
-  if (CONFIG.milestoneEveryMinutes) {
-    const k = Math.floor(el / stepMs);
-    if (k > lastMile) { lastMile = k; milestone(k * CONFIG.milestoneEveryMinutes); }
-  }
-}
-function milestone(min){
-  showAlert({ gold:true, rain:true, small:'udah live ✦', main: milestoneText(min), line:'makasih nemenin 🌸' });
-}
-tick(); setInterval(tick, 1000);
-
-/* =========================================================
-   KATA-KATA POSITIF BERGANTI (gelembung kiri bawah)
-   ========================================================= */
-let qi = Math.floor(Math.random() * Math.max(1, CONFIG.quotes.length));
-async function showQuote(first){
-  if (!CONFIG.quotes.length) return;
-  const box = $('quote'), q = CONFIG.quotes[qi++ % CONFIG.quotes.length];
-  if (!first) await box.animate([{opacity:1},{opacity:0}], {duration:500, fill:'forwards'}).finished;
-  $('qText').textContent = q.t; $('qRef').textContent = q.r;
-  box.animate([{opacity:0},{opacity:1}], {duration:700, fill:'forwards'});
-}
-showQuote(true);
-setInterval(showQuote, CONFIG.quoteEverySeconds * 1000);
-
-/* siang / malam: glow lebih terang saat malam */
-function dayNight(){ const h = new Date().getHours(); document.body.classList.toggle('night-on', h >= 18 || h < 6); }
-dayNight(); setInterval(dayNight, 5 * 60 * 1000);
-
-/* =========================================================
-   TES (tekan tombol di browser; di TikTok Studio tidak perlu)
-   T = ajakan berikutnya · H = hujan hati · M = milestone · R = ulang waktu live dari nol
-   ========================================================= */
-addEventListener('keydown', e => {
-  const k = e.key.toLowerCase();
-  if (k === 't') nextCta();
-  if (k === 'h') heartRain(14);
-  if (k === 'm') milestone(30);
-  if (k === 'r') { start = Date.now(); store.set('start', start); store.set('goalDone', false); lastMile = 0; tick(); }
-});
+addEventListener('resize', pas); pas();
 </script>
 </body>
 </html>
